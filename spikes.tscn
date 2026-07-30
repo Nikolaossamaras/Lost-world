@@ -1,0 +1,86 @@
+[gd_scene load_steps=11 format=3 uid="uid://d025eca7jvh1u"]
+
+[ext_resource type="Script" uid="uid://byh1q7kwv7c14" path="res://spikes.gd" id="1_nrdsm"]
+[ext_resource type="Texture2D" uid="uid://da8mhkbni70ft" path="res://dungeon/trap_animation.png" id="1_s0g1x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nrdsm"]
+radius = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fhau"]
+atlas = ExtResource("1_s0g1x")
+region = Rect2(128, 76, 16, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ds4fp"]
+atlas = ExtResource("1_s0g1x")
+region = Rect2(128, 171, 16, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4mtd"]
+atlas = ExtResource("1_s0g1x")
+region = Rect2(128, 266, 16, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_688ft"]
+atlas = ExtResource("1_s0g1x")
+region = Rect2(128, 361, 16, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i801f"]
+atlas = ExtResource("1_s0g1x")
+region = Rect2(128, 456, 16, 19)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tx7pl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fhau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ds4fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4mtd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_688ft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i801f")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8fhau")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b480t"]
+radius = 13.0
+
+[node name="spikes" type="CharacterBody2D"]
+script = ExtResource("1_nrdsm")
+
+[node name="damage_area" type="Area2D" parent="."]
+position = Vector2(1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_area"]
+shape = SubResource("CircleShape2D_nrdsm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -2)
+sprite_frames = SubResource("SpriteFrames_tx7pl")
+animation = &"idle"
+
+[node name="activation_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="activation_area"]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_b480t")
+
+[connection signal="body_entered" from="damage_area" to="." method="_on_damage_area_body_entered"]
+[connection signal="body_exited" from="damage_area" to="." method="_on_damage_area_body_exited"]
+[connection signal="body_entered" from="activation_area" to="." method="_on_activation_area_body_entered"]
+[connection signal="body_exited" from="activation_area" to="." method="_on_activation_area_body_exited"]

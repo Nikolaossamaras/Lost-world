@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bk5xvcxusae16"]
+
+[ext_resource type="Script" uid="uid://0arg8ls7nbjk" path="res://mansion_door.gd" id="1_2roel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enqu7"]
+size = Vector2(35, 34)
+
+[node name="mansion_door" type="Area2D"]
+script = ExtResource("1_2roel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(18, 14)
+shape = SubResource("RectangleShape2D_enqu7")

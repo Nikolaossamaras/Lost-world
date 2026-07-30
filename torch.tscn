@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://dq2ffrbuupkec"]
+
+[ext_resource type="Texture2D" uid="uid://cj8x1f2kv4rii" path="res://dungeon/fire_animation.png" id="1_pa17o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1444"]
+atlas = ExtResource("1_pa17o")
+region = Rect2(0, 0, 35, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3qnr"]
+atlas = ExtResource("1_pa17o")
+region = Rect2(0, 48, 35, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx7w4"]
+atlas = ExtResource("1_pa17o")
+region = Rect2(0, 96, 35, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72pgl"]
+atlas = ExtResource("1_pa17o")
+region = Rect2(0, 144, 35, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfdi7"]
+atlas = ExtResource("1_pa17o")
+region = Rect2(0, 192, 35, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkaj5"]
+atlas = ExtResource("1_pa17o")
+region = Rect2(0, 240, 35, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cfb3y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1444")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3qnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kx7w4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72pgl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfdi7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkaj5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cfxwm"]
+radius = 3.1622777
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cfb3y")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.5379788
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 4)
+shape = SubResource("CircleShape2D_cfxwm")

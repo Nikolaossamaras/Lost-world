@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3 uid="uid://cp1k68yc7eqj0"]
+
+[ext_resource type="Texture2D" uid="uid://djcvv6c2p6wgu" path="res://mystic_woods_free_2.1/sprites/tilesets/craftpix-net-189780-free-top-down-pixel-art-guild-hall-asset-pack/PNG/Graveyard/Graveyard/Graveyard_Set.png" id="1_3f4eu"]
+[ext_resource type="Script" uid="uid://c3ygkgobshjn5" path="res://coffin.gd" id="1_vlp2j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vlp2j"]
+atlas = ExtResource("1_3f4eu")
+region = Rect2(224, 307, 28, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8t7i"]
+atlas = ExtResource("1_3f4eu")
+region = Rect2(193, 307, 26, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h422e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vlp2j")
+}],
+"loop": false,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vlp2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8t7i")
+}],
+"loop": false,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nsdxl"]
+radius = 13.0
+height = 60.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3f4eu"]
+radius = 50.990196
+
+[node name="coffin" type="CharacterBody2D"]
+script = ExtResource("1_vlp2j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_h422e")
+animation = &"open"
+autoplay = "closed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 3)
+shape = SubResource("CapsuleShape2D_nsdxl")
+debug_color = Color(0.34842843, 0.015288661, 0.34046805, 0.41960785)
+
+[node name="InteractionArea" type="Area2D" parent="."]
+position = Vector2(2, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_3f4eu")

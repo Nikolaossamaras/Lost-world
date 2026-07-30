@@ -1,0 +1,167 @@
+[gd_scene load_steps=13 format=3 uid="uid://dlnrixst5frxu"]
+
+[ext_resource type="Script" uid="uid://by4sxgmpccju0" path="res://guild_master.gd" id="1_c1sgs"]
+[ext_resource type="Texture2D" uid="uid://cp5jpwwunnqvv" path="res://adveunture/Tiled_files/Guildmaster.png" id="1_nllv4"]
+[ext_resource type="Script" uid="uid://73uip552ggh1" path="res://shop_ui.gd" id="3_tnku6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1sgs"]
+atlas = ExtResource("1_nllv4")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnku6"]
+atlas = ExtResource("1_nllv4")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahepu"]
+atlas = ExtResource("1_nllv4")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f1ll"]
+atlas = ExtResource("1_nllv4")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie3i5"]
+atlas = ExtResource("1_nllv4")
+region = Rect2(192, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7a0bb"]
+atlas = ExtResource("1_nllv4")
+region = Rect2(240, 0, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2v12u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1sgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnku6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahepu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f1ll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ie3i5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7a0bb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6igs6"]
+radius = 56.435802
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eem3b"]
+radius = 5.0
+
+[node name="guild_master" type="CharacterBody2D"]
+script = ExtResource("1_c1sgs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2v12u")
+autoplay = "default"
+frame_progress = 0.3893612
+
+[node name="detect_area_for_reward" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detect_area_for_reward"]
+shape = SubResource("CircleShape2D_6igs6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_eem3b")
+
+[node name="RewardsUI" type="CanvasLayer" parent="."]
+script = ExtResource("3_tnku6")
+
+[node name="ColorRect" type="ColorRect" parent="RewardsUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -511.0
+offset_top = -252.0
+offset_right = -461.0
+offset_bottom = -202.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(20, 10)
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="RewardsUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -199.0
+offset_right = -256.0
+offset_bottom = -159.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(15, 10)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RewardsUI/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CloseButton" type="Button" parent="RewardsUI/Panel"]
+layout_mode = 0
+offset_left = 37.733337
+offset_top = -2.6999998
+offset_right = 85.73334
+offset_bottom = 28.3
+scale = Vector2(0.2, 0.2)
+text = "close"
+
+[node name="Label" type="Label" parent="RewardsUI/Panel"]
+layout_mode = 0
+offset_left = 3.066667
+offset_top = 3.5000005
+offset_right = 175.06668
+offset_bottom = 52.5
+scale = Vector2(0.2, 0.2)
+text = "Do you wish to claim
+	 your rewards?"
+
+[node name="yes" type="Button" parent="RewardsUI/Panel"]
+layout_mode = 0
+offset_left = 5.4666677
+offset_top = 24.9
+offset_right = 53.466667
+offset_bottom = 55.9
+scale = Vector2(0.2, 0.2)
+text = "yes
+"
+
+[node name="no" type="Button" parent="RewardsUI/Panel"]
+layout_mode = 0
+offset_left = 25.133333
+offset_top = 24.9
+offset_right = 73.13334
+offset_bottom = 55.9
+scale = Vector2(0.2, 0.2)
+text = "no
+"
+
+[node name="CoinsLabel" type="Label" parent="RewardsUI"]
+offset_left = 294.0
+offset_top = 468.0
+offset_right = 410.0
+offset_bottom = 491.0
+
+[connection signal="body_entered" from="detect_area_for_reward" to="." method="_on_detect_area_for_reward_body_entered"]
+[connection signal="body_exited" from="detect_area_for_reward" to="." method="_on_detect_area_for_reward_body_exited"]
+[connection signal="pressed" from="RewardsUI/Panel/yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="RewardsUI/Panel/no" to="." method="_on_no_pressed"]

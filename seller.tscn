@@ -1,0 +1,233 @@
+[gd_scene load_steps=19 format=3 uid="uid://yb2whcd3x2xx"]
+
+[ext_resource type="Texture2D" uid="uid://d211m15uke7ej" path="res://village/Seller.png" id="1_4sra1"]
+[ext_resource type="Script" uid="uid://bw6qjt5rxyk83" path="res://scripts/seller.gd" id="1_gks3k"]
+[ext_resource type="Script" uid="uid://73uip552ggh1" path="res://shop_ui.gd" id="3_ywl65"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gks3k"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywl65"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0ylo"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26tba"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2muh8"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1d6vl"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6x0m"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30mw1"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pubpr"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64tos"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0n5cr"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnidu"]
+atlas = ExtResource("1_4sra1")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h8wm7"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gks3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywl65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0ylo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26tba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2muh8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1d6vl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6x0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30mw1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pubpr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64tos")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0n5cr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnidu")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3piw0"]
+radius = 39.812057
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gks3k"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_gks3k")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_h8wm7")
+animation = &"new_animation"
+autoplay = "new_animation"
+frame_progress = 0.0069132578
+
+[node name="buy_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="buy_area"]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_3piw0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_gks3k")
+
+[node name="ShopUI" type="CanvasLayer" parent="."]
+visible = false
+script = ExtResource("3_ywl65")
+
+[node name="ColorRect" type="ColorRect" parent="ShopUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -511.0
+offset_top = -252.0
+offset_right = -461.0
+offset_bottom = -202.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(20, 10)
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="ShopUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -199.0
+offset_right = -256.0
+offset_bottom = -159.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(15, 10)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopUI/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CloseButton" type="Button" parent="ShopUI/Panel"]
+layout_mode = 0
+offset_left = 37.733337
+offset_top = -2.6999998
+offset_right = 85.73334
+offset_bottom = 28.3
+scale = Vector2(0.2, 0.2)
+text = "close"
+
+[node name="Label" type="Label" parent="ShopUI/Panel"]
+layout_mode = 0
+offset_left = 0.6666671
+offset_top = 4.9000006
+offset_right = 189.66667
+offset_bottom = 27.900002
+scale = Vector2(0.2, 0.2)
+text = "do you want to buy this?"
+
+[node name="buy" type="Button" parent="ShopUI/Panel"]
+layout_mode = 0
+offset_left = 14.000001
+offset_top = 30.300003
+offset_right = 62.0
+offset_bottom = 61.300003
+scale = Vector2(0.2, 0.2)
+text = "buy"
+
+[node name="next_right" type="Button" parent="ShopUI/Panel"]
+layout_mode = 0
+offset_left = 30.266672
+offset_top = 18.400002
+offset_right = 78.26668
+offset_bottom = 49.4
+scale = Vector2(0.2, 0.2)
+text = "->"
+
+[node name="next_left" type="Button" parent="ShopUI/Panel"]
+layout_mode = 0
+offset_left = 0.06666756
+offset_top = 19.400002
+offset_right = 48.06668
+offset_bottom = 50.4
+scale = Vector2(0.2, 0.2)
+text = "<-"
+
+[node name="Label2" type="Label" parent="ShopUI/Panel"]
+layout_mode = 0
+offset_left = 11.333334
+offset_top = 18.600002
+offset_right = 89.00001
+offset_bottom = 41.600002
+scale = Vector2(0.2, 0.2)
+text = "SWORD 1"
+
+[node name="CoinsLabel" type="Label" parent="ShopUI"]
+offset_left = 294.0
+offset_top = 468.0
+offset_right = 410.0
+offset_bottom = 491.0
+
+[node name="PriceLabel" type="Label" parent="ShopUI"]
+offset_left = 452.0
+offset_top = 374.0
+offset_right = 657.0
+offset_bottom = 397.0
+
+[connection signal="body_entered" from="buy_area" to="." method="_on_buy_area_body_entered"]
+[connection signal="body_exited" from="buy_area" to="." method="_on_buy_area_body_exited"]

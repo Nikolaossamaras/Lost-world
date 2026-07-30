@@ -1,0 +1,115 @@
+[gd_scene load_steps=17 format=3 uid="uid://1ukcooiqrgcq"]
+
+[ext_resource type="Texture2D" uid="uid://bmh6cfslu64c7" path="res://mystic_woods_free_2.1/sprites/tilesets/craftpix-net-189780-free-top-down-pixel-art-guild-hall-asset-pack/Tiled_files/Talking_person1.png" id="1_brlwr"]
+[ext_resource type="Script" uid="uid://fc38tbe7pg6p" path="res://dialogue_npc.gd" id="1_iqpsx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqpsx"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twd0h"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5md2"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyxfg"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmgen"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8ffb"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvca0"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrp31"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cuc78"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4767s"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2caen"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54s7m"]
+atlas = ExtResource("1_brlwr")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_huumv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqpsx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twd0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5md2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyxfg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmgen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8ffb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvca0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrp31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cuc78")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4767s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2caen")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54s7m")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y4ni6"]
+radius = 32.38827
+
+[node name="DialogueNPC" type="CharacterBody2D"]
+script = ExtResource("1_iqpsx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_huumv")
+frame = 1
+frame_progress = 0.8174039
+
+[node name="InteractionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_y4ni6")
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]

@@ -1,0 +1,113 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3gwoudxkyng7"]
+
+[ext_resource type="Script" uid="uid://byox63eqrltuc" path="res://interaction_with_quest.gd" id="1_5il7d"]
+[ext_resource type="Script" uid="uid://73uip552ggh1" path="res://shop_ui.gd" id="2_lshup"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1dtyh"]
+radius = 58.00862
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_5il7d")
+
+[node name="interaction_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_area"]
+shape = SubResource("CircleShape2D_1dtyh")
+
+[node name="QuestBoardUi" type="CanvasLayer" parent="."]
+script = ExtResource("2_lshup")
+
+[node name="ColorRect" type="ColorRect" parent="QuestBoardUi"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -511.0
+offset_top = -252.0
+offset_right = -461.0
+offset_bottom = -202.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(20, 10)
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="QuestBoardUi"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -199.0
+offset_right = -256.0
+offset_bottom = -159.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(15, 10)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="QuestBoardUi/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CloseButton" type="Button" parent="QuestBoardUi/Panel"]
+layout_mode = 0
+offset_left = 38.466667
+offset_top = -2.9999998
+offset_right = 86.46667
+offset_bottom = 28.0
+scale = Vector2(0.2, 0.2)
+text = "close"
+
+[node name="Label" type="Label" parent="QuestBoardUi/Panel"]
+layout_mode = 0
+offset_left = 3.9333339
+offset_top = 1.6000005
+offset_right = 175.93335
+offset_bottom = 50.600002
+scale = Vector2(0.2, 0.2)
+text = "Choose a quest:"
+
+[node name="Goblins" type="Button" parent="QuestBoardUi/Panel"]
+layout_mode = 0
+offset_left = 2.2000008
+offset_top = 14.5
+offset_right = 69.2
+offset_bottom = 45.5
+scale = Vector2(0.2, 0.2)
+text = "Goblins
+"
+
+[node name="slimes" type="Button" parent="QuestBoardUi/Panel"]
+layout_mode = 0
+offset_left = 24.666666
+offset_top = 14.499999
+offset_right = 82.666664
+offset_bottom = 45.5
+scale = Vector2(0.2, 0.2)
+text = "slimes"
+
+[node name="vampires" type="Button" parent="QuestBoardUi/Panel"]
+layout_mode = 0
+offset_left = 2.1999998
+offset_top = 26.0
+offset_right = 69.2
+offset_bottom = 57.0
+scale = Vector2(0.2, 0.2)
+text = "vampires
+"
+
+[node name="Orcs" type="Button" parent="QuestBoardUi/Panel"]
+layout_mode = 0
+offset_left = 22.46667
+offset_top = 26.0
+offset_right = 102.46667
+offset_bottom = 57.0
+scale = Vector2(0.2, 0.2)
+text = "Orcs
+"
+
+[connection signal="body_entered" from="interaction_area" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="interaction_area" to="." method="_on_interaction_area_body_exited"]
+[connection signal="pressed" from="QuestBoardUi/Panel/CloseButton" to="." method="_on_close_button_pressed"]

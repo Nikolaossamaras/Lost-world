@@ -1,0 +1,140 @@
+[gd_scene load_steps=21 format=3 uid="uid://b83bg34rhv1sc"]
+
+[ext_resource type="Script" uid="uid://dtfk4r6uta7n8" path="res://death_projectile.gd" id="1_ep5ib"]
+[ext_resource type="Texture2D" uid="uid://cctcujda4vx6x" path="res://Bringer-of-Death-SpritSheet_no-Effect.png" id="1_j354e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0shok"]
+atlas = ExtResource("1_j354e")
+region = Rect2(0, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckgta"]
+atlas = ExtResource("1_j354e")
+region = Rect2(140, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_la53v"]
+atlas = ExtResource("1_j354e")
+region = Rect2(280, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udxiu"]
+atlas = ExtResource("1_j354e")
+region = Rect2(420, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31v2r"]
+atlas = ExtResource("1_j354e")
+region = Rect2(560, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gf85"]
+atlas = ExtResource("1_j354e")
+region = Rect2(700, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6sjol"]
+atlas = ExtResource("1_j354e")
+region = Rect2(840, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jj4av"]
+atlas = ExtResource("1_j354e")
+region = Rect2(980, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4g1y"]
+atlas = ExtResource("1_j354e")
+region = Rect2(0, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q40je"]
+atlas = ExtResource("1_j354e")
+region = Rect2(140, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0u1o4"]
+atlas = ExtResource("1_j354e")
+region = Rect2(280, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1usu1"]
+atlas = ExtResource("1_j354e")
+region = Rect2(420, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_toh6c"]
+atlas = ExtResource("1_j354e")
+region = Rect2(560, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13o7k"]
+atlas = ExtResource("1_j354e")
+region = Rect2(700, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cl2ck"]
+atlas = ExtResource("1_j354e")
+region = Rect2(840, 651, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wu0e"]
+atlas = ExtResource("1_j354e")
+region = Rect2(980, 651, 140, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ho25r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0shok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ckgta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_la53v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udxiu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31v2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gf85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6sjol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jj4av")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4g1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q40je")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0u1o4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1usu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_toh6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13o7k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cl2ck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wu0e")
+}],
+"loop": true,
+"name": &"flying",
+"speed": 23.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pd8oo"]
+radius = 6.0
+
+[node name="death_projectile" type="Area2D"]
+script = ExtResource("1_ep5ib")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ho25r")
+animation = &"flying"
+frame = 12
+frame_progress = 0.41706178
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, -2)
+shape = SubResource("CircleShape2D_pd8oo")

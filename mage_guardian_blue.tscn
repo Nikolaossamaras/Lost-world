@@ -1,0 +1,210 @@
+[gd_scene load_steps=22 format=3 uid="uid://bkm8urf4q8eey"]
+
+[ext_resource type="Script" uid="uid://cilwwu1g1jkvu" path="res://scripts/mage_guardian_blue.gd" id="1_hopbu"]
+[ext_resource type="Texture2D" uid="uid://c0dnx3pj258di" path="res://mage_guardian-blue.png" id="1_igejd"]
+[ext_resource type="FontFile" uid="uid://daersprhvm1cx" path="res://Minecraft.ttf" id="3_mhrnx"]
+[ext_resource type="FontFile" uid="uid://yks587jsdvx0" path="res://Gameplay.ttf" id="4_ej3op"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hopbu"]
+atlas = ExtResource("1_igejd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8kxw"]
+atlas = ExtResource("1_igejd")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhrnx"]
+atlas = ExtResource("1_igejd")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej3op"]
+atlas = ExtResource("1_igejd")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q3os"]
+atlas = ExtResource("1_igejd")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idtwv"]
+atlas = ExtResource("1_igejd")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1v8lf"]
+atlas = ExtResource("1_igejd")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5r123"]
+atlas = ExtResource("1_igejd")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2beq"]
+atlas = ExtResource("1_igejd")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrigg"]
+atlas = ExtResource("1_igejd")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3325v"]
+atlas = ExtResource("1_igejd")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pls0p"]
+atlas = ExtResource("1_igejd")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_we8b0"]
+atlas = ExtResource("1_igejd")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wvyc"]
+atlas = ExtResource("1_igejd")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_usmty"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hopbu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8kxw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhrnx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ej3op")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q3os")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idtwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1v8lf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5r123")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2beq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrigg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3325v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pls0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_we8b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wvyc")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_igejd"]
+height = 52.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_igejd"]
+radius = 47.010635
+
+[node name="mage_guardian_blue" type="CharacterBody2D"]
+script = ExtResource("1_hopbu")
+
+[node name="animation" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_usmty")
+animation = &"idle"
+autoplay = "idle"
+frame = 3
+frame_progress = 0.32859534
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_igejd")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_igejd")
+
+[node name="ShopUI" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="ShopUI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -366.0
+offset_top = -234.0
+offset_right = 361.0
+offset_bottom = 218.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ShopUI/Panel"]
+layout_mode = 1
+offset_right = 101.0
+offset_bottom = 23.0
+
+[node name="CoinsLabel" type="Label" parent="ShopUI/Panel/HBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_mhrnx")
+theme_override_font_sizes/font_size = 16
+text = "Your Coins: 0"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopUI/Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="ShopUI/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49803922, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_ej3op")
+theme_override_font_sizes/font_size = 32
+text = "Arcane Shop"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ShopUI/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ShopUI/Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Item1 "
+
+[node name="Button2" type="Button" parent="ShopUI/Panel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Item2"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ShopUI/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ShopUI/Panel/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Item3 "
+
+[node name="Button2" type="Button" parent="ShopUI/Panel/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Item4 "
+
+[node name="Button" type="Button" parent="ShopUI/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Item5 "
+
+[node name="CloseButton" type="Button" parent="ShopUI/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Close"

@@ -1,0 +1,108 @@
+[gd_scene load_steps=15 format=3 uid="uid://cbkwvo28ob026"]
+
+[ext_resource type="Texture2D" uid="uid://3qqv6n4abctk" path="res://adveunture/Tiled_files/Windows_doors.png" id="1_m7lx8"]
+[ext_resource type="Script" uid="uid://sykywbpdgvaw" path="res://scenes/door_3.gd" id="1_xrok3"]
+[ext_resource type="Script" uid="uid://ban1ph8njy5gc" path="res://scenes/door_deteck_area.gd" id="3_khaql"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrok3"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khaql"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 192, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh3s2"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 240, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jgm4"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7lx8"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceqh4"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w82r7"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmfei"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snmdn"]
+atlas = ExtResource("1_m7lx8")
+region = Rect2(192, 144, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_khaql"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xrok3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khaql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh3s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jgm4")
+}],
+"loop": false,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7lx8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ceqh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w82r7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmfei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snmdn")
+}],
+"loop": false,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mh3s2"]
+size = Vector2(21, 38)
+
+[node name="door_3" type="CharacterBody2D"]
+script = ExtResource("1_xrok3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_khaql")
+animation = &"open"
+autoplay = "default"
+
+[node name="door_deteck_area" type="Area2D" parent="."]
+position = Vector2(1.5, -1)
+script = ExtResource("3_khaql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door_deteck_area"]
+position = Vector2(-1.5, 5)
+shape = SubResource("RectangleShape2D_mh3s2")
+
+[connection signal="body_entered" from="door_deteck_area" to="." method="_on_door_deteck_area_body_entered"]
+[connection signal="body_exited" from="door_deteck_area" to="." method="_on_door_deteck_area_body_exited"]

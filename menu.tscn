@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3 uid="uid://cnd0ntfifsn21"]
+
+[ext_resource type="Script" uid="uid://cal2er3f38jpr" path="res://scripts/menu.gd" id="1_mae5d"]
+[ext_resource type="Texture2D" uid="uid://cfakq5w80q5e" path="res://dungeon/background for Lost world.png" id="1_ouk20"]
+[ext_resource type="FontFile" uid="uid://yks587jsdvx0" path="res://Gameplay.ttf" id="2_mae5d"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mae5d")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1200.0
+texture = ExtResource("1_ouk20")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1179.0
+offset_top = 131.0
+offset_right = 1852.0
+offset_bottom = 239.0
+theme_override_colors/font_color = Color(0.7308062, 0.8411227, 0.98596245, 1)
+theme_override_colors/font_outline_color = Color(0.69411767, 0, 0.6117647, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 90
+text = "Lost World"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.93000007
+anchor_bottom = 1.065
+offset_left = 1176.0
+offset_top = 393.0
+offset_right = 777.6399
+offset_bottom = 605.87994
+
+[node name="play" type="Button" parent="VBoxContainer"]
+self_modulate = Color(1, 0.874196, 0.9619749, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.70079684, 0.22345835, 0.58653694, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 72
+text = "PLAY"
+
+[node name="load" type="Button" parent="VBoxContainer"]
+self_modulate = Color(1, 0.874196, 0.9619749, 1)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.70079684, 0.22345835, 0.58653694, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 72
+text = "Load"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.6, 0.6)
+limit_left = 0
+limit_top = 0
+limit_right = 1914
+limit_bottom = 1200
+
+[connection signal="pressed" from="VBoxContainer/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/load" to="." method="_on_load_pressed"]
